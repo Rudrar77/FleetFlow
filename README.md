@@ -16,50 +16,126 @@ FleetFlow is a centralized, rule-based digital hub that replaces inefficient man
 
 - **Frontend**: React.js with Vite
 - **Backend**: Node.js with Express
-- **Database**: SQLite (with Prisma ORM)
-- **Authentication**: JWT-based
+- **Database**: MySQL (with Prisma ORM)
+- **Authentication**: JWT-based authentication
+
+## Prerequisites
+
+- Node.js (v18 or higher)
+- npm
 
 ## Installation & Setup
 
-1. **Install Dependencies**:
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/Rudrar77/FleetFlow.git
+   cd FleetFlow
+   ```
+
+2. **Install all dependencies**:
+   ```bash
+   npm run install-all
+   ```
+   
+   Or manually install:
    ```bash
    npm install
    cd server && npm install
    cd ../client && npm install
    ```
 
-2. **Run the Application**:
+3. **Set up the database**:
+   The project uses MySQL. Make sure you have MySQL installed and running, then:
+   ```bash
+   cd server
+   npx prisma migrate dev
+   ```
+   
+   Make sure to create a MySQL database named `fleetflow` first:
+   ```bash
+   mysql -u root -p -e "CREATE DATABASE fleetflow;"
+   ```
+
+4. **Run the application**:
+   From the root directory:
    ```bash
    npm run dev
    ```
-   This will start both the backend server (port 3001) and frontend (port 5173+).
+   
+   This will start both:
+   - Backend server on port 3001
+   - Frontend on port 5173
 
-## Database Migration
+## Database Management
 
-If you need to make schema changes, run:
-```bash
-cd server
-npx prisma migrate dev
-```
+- **Update Prisma Client**:
+  ```bash
+  cd server
+  npx prisma generate
+  ```
+
+- **View database with Prisma Studio**:
+  ```bash
+  cd server
+  npx prisma studio
+  ```
+
+- **Reset database**:
+  ```bash
+  cd server
+  npx prisma migrate reset
+  ```
 
 ## Key Business Rules Implemented
 
 - **Capacity Validation**: Cargo weight must not exceed vehicle capacity
 - **License Compliance**: Expired licenses automatically suspend driver status
-- **Vehicle Type Restrictions**: Bikes max 50kg, Trucks max 50,000kg, Vans max 10,000kg
+- **Vehicle Type Restrictions**: 
+  - Bikes: max 50kg capacity
+  - Trucks: max 50,000kg capacity
+  - Vans: max 10,000kg capacity
 - **Automatic Status Updates**: Maintenance logs set vehicle to "In Shop"
 - **Safety Scoring**: Trip completion increases safety score, cancellation decreases it
 
 ## User Roles & Permissions
 
-- **Manager**: Full fleet and driver management
-- **Dispatcher**: Create and manage trips
-- **Safety Officer**: Monitor compliance and safety metrics
-- **Financial Analyst**: Access to financial reports and analytics
+| Role | Permissions |
+|------|-------------|
+| **Manager** | Full fleet and driver management |
+| **Dispatcher** | Create and manage trips |
+| **Safety Officer** | Monitor compliance and safety metrics |
+| **Financial Analyst** | Access to financial reports and analytics |
 
 ## Demo Credentials
 
-- Manager: manager@fleetflow.com / password123
-- Dispatcher: dispatcher@fleetflow.com / password123
-- Safety Officer: safety@fleetflow.com / password123
-- Financial Analyst: analyst@fleetflow.com / password123
+| Role | Email | Password |
+|------|-------|----------|
+| Manager | manager@fleetflow.com | password123 |
+| Dispatcher | dispatcher@fleetflow.com | password123 |
+| Safety Officer | safety@fleetflow.com | password123 |
+| Financial Analyst | analyst@fleetflow.com | password123 |
+
+## Project Structure
+
+```
+FleetFlow/
+├── client/                 # React frontend
+│   ├── src/
+│   │   ├── components/    # Reusable UI components
+│   │   ├── pages/         # Page components
+│   │   ├── api.js         # API client
+│   │   ├── App.jsx        # Main app component
+│   │   └── main.jsx       # App entry point
+│   └── package.json
+├── server/                # Express backend
+│   ├── prisma/            # Database schema and migrations
+│   │   └── schema.prisma  # Database schema
+│   ├── index.js           # Server entry point
+│   └── package.json
+├── package.json           # Root package with scripts
+└── README.md
+```
+
+## License
+
+This project is for demonstration purposes.
